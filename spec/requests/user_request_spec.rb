@@ -27,6 +27,15 @@ RSpec.describe 'Users', type: :request do
         expect(result.size).to eq(company_1.users.size)
         expect(result.map { |element| element['id'] }).to eq(company_1.users.ids)
       end
+
+            it 'returns partial results on users search' do
+
+       firstuser = create(:user, username: "john doe")
+       seconduser =  create(:user, username: "user2")
+        get users_path(username: 'jo')
+        
+        expect(result.size).to eq(1)
+      end
     end
 
     context 'when fetching all users' do
